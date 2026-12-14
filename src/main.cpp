@@ -1,7 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/binding/CCMenuItemSpriteExtra.hpp>
-#include <Geode/binding/CCMenu.hpp>
+#include <Geode/cocos/menu_nodes/CCMenu.h>
 #include <Geode/binding/CCSprite.hpp>
 
 using namespace geode::prelude;
@@ -17,11 +17,12 @@ class $modify(MyPlayLayer, PlayLayer) {
         auto spr = CCSprite::create();
         if (!spr) return true;
 
-        // Создаём невидимую кнопку
-        m_invisibleButton = CCMenuItemSpriteExtra::create(
+        // Создаём невидимую кнопку через современный CCMenuItemExt
+        m_invisibleButton = CCMenuItemExt::createSpriteExtra(
             spr,
-            this,
-            nullptr // callback не нужен, мы активируем кнопку вручную
+            [this](CCMenuItemSpriteExtra* sender) {
+                // callback не нужен, кнопка активируется вручную
+            }
         );
 
         // Позиция из настроек мода
