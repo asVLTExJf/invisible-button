@@ -1,0 +1,32 @@
+{
+  "geode": "v5.11.2",
+  "gd": {
+    "android": "2.2081"
+  },
+  "id": "my.invisible-button",
+  "name": "Invisible Button",
+  "version": "v1.0.0",
+  "developer": "You",
+  "settings": {
+    "trigger-key": {
+      "type": "keybind",
+      "name": "Клавиша активации",
+      "description": "Нажми, чтобы выбрать клавишу (Q, W, E, R, T, Y и т.д.)",
+      "default": "Q"
+    },
+    "button-x": {
+      "type": "float",
+      "name": "Позиция X",
+      "default": 100.0,
+      "min": 0.0,
+      "max": 2000.0
+    },
+    "button-y": {
+      "type": "float",
+      "name": "Позиция Y",
+      "default": 100.0,
+      "min": 0.0,
+      "max": 1000.0
+    }
+  }
+}
